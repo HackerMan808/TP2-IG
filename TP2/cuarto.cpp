@@ -7,10 +7,13 @@ Cuarto::Cuarto(int id){
 void Cuarto::draw() {
     clear();
     for(int i=0;i<objetos.size();i++){
-        for (int y = 0; y < objetos[i].layout.size(); y++) {
+        /*for (int y = 0; y < objetos[i].layout.size(); y++) {
             for (int x = 0; x < objetos[i].layout[y].size(); x++) {
                 mvaddch(y+objetos[i].y, x+objetos[i].x, objetos[i].layout[y][x]);
             }
+        }*/
+        for (int y = 0; y < objetos[i].layout.size(); y++) {
+            mvaddstr(y+objetos[i].y, objetos[i].x, objetos[i].layout[y].c_str());
         }
     }
     
@@ -18,26 +21,10 @@ void Cuarto::draw() {
     refresh();
 }
 
-void Cuarto::update(/*Jugador &jugador*/){
-    //colision_puerta(jugador);
+void Cuarto::update(){
 }
 
-/*int Cuarto::colision_puerta(Jugador &jugador)
-{
-    for(int i=0;i<puertas.size();i++){
-        if(puertas[i].x == jugador.getX() && puertas[i].y == jugador.getY())
-        {
-            return puertas[i].id_cuarto;
-        }
-    }
-    return -1;
-}
 
-vector<Objeto> Cuarto::get_colisiones(){
-    vector<Objeto> aux;
-    
-}
-*/
 
 ////////////////////////////////////////////////////////////////////////
 int Cuarto::get_id(){
@@ -78,10 +65,11 @@ Objeto Cuarto::get_puerta(int id){
     return aux;
 }
 
-void Cuarto::add_objeto(int x, int y, vector<string> l){
+void Cuarto::add_objeto(int x, int y, bool colision, vector<string> l){
     Objeto aux;
     aux.x=x; aux.y=y;
-    aux.tipo=obj_normal;
+    if(colision) aux.tipo=obj_normal;
+    else aux.tipo=obj_nulo;
     aux.layout=l;
     objetos.push_back(aux);
 }
@@ -98,6 +86,16 @@ void Cuarto::set_objeto(int i, int x, int y, vector<string> l){
 vector<Objeto> Cuarto::get_objetos(){
     return objetos;
 }
+
+void Cuarto::add_texto(int x, int y, vector<string> l, vector<string>texto){
+    Objeto aux;
+    aux.x=x; aux.y=y;
+    aux.tipo=obj_texto;
+    aux.layout=l;
+    aux.texto=texto;
+    objetos.push_back(aux);
+}
+
 
 /*int Cuarto::get_objeto(int id){
     for(int i=0;i<objetos.size();i++){

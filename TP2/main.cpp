@@ -10,13 +10,14 @@
 #define ALTO 40
 #define ANCHO 120
 
-Jugador jugador;
 
 Cuarto room1(1);
 
 Cuarto room2(2);
 
-Cuarto *cuartoActual;
+Cuarto *cuartoActual=&room1;
+
+Jugador jugador(cuartoActual);
 bool game_over;
 
 void setup();
@@ -50,19 +51,34 @@ int main() {
 
 void setup()
 {
-	room1.add_objeto(10,5,{
+	room1.add_objeto(10,5,true,{
     "##########",
     "#        #",
     "#   <    #",
     "#        #",
     "##########"
 	});
-    cuartoActual=&room1;
-	room1.add_puerta(50,10,2, {
+	room1.add_puerta(19,5,2, {
+		"88","88"
+	});
+	room1.add_texto(25,25, {
+		"@"
+	},{
+		"Esto",
+		"es",
+		"una",
+		"prueba",
+		"Esto",
+		"es",
+		"una",
+		"prueba"
+	});
+
+
+	room2.add_puerta(50,10,1, {
 		"88","88"
 	});
     jugador.setup();
-	jugador.set_limites(cuartoActual->get_objetos());
 }
 
 void input()
@@ -87,7 +103,7 @@ void input()
 		game_over = TRUE;
 		break;
 	case 'e':
-		jugador.setEnergia(jugador.getEnergia() - 1);
+		//jugador.mostrar_texto();
 		break;
 	default:
 		break;
@@ -96,23 +112,22 @@ void input()
 
 void update()
 {
-	/*int auxCuarto=0;
-	jugador.update();
-	switch(cuartoActual.get_id())
+	int auxCuarto=jugador.update();
+	switch(auxCuarto)
     {
-    case 1:
-        auxCuarto = room1.colision_puerta(jugador);
+		case 1:
+		cuartoActual=&room1;
+		jugador.set_cuarto(cuartoActual);
         break;
     
     case 2:
-        auxCuarto = room2.colision_puerta(jugador);
+		cuartoActual=&room2;
+		jugador.set_cuarto(cuartoActual);
         break;
 
     default:
         break;
     }
-	if(auxCuarto>0) cuartoActual=auxCuarto;*/
-
 }
 
 void draw()
